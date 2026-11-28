@@ -5,12 +5,9 @@
         <Nullable>enable</Nullable>
         <Title>Lopah Library OpenApi</Title>
         <Authors>Lopah (Daniel Jašek)</Authors>
-        <RepositoryType>private</RepositoryType>
         <PackageTags>Lopah, Library, OpenAPI</PackageTags>
         <IsPackable>true</IsPackable>
         <PackageId>Lopah.AspNetCore.OpenApi</PackageId>
-        <RepositoryUrl>https://git.lopah.eu/lopah/Library</RepositoryUrl>
-        <PackageReleaseNotes>Created OpenAPI common types for easier work</PackageReleaseNotes>
     </PropertyGroup>
 
     <ItemGroup>

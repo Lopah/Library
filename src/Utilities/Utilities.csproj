@@ -5,12 +5,9 @@
         <Nullable>enable</Nullable>
         <Title>Lopah Library Utilities</Title>
         <Authors>Lopah (Daniel Jašek)</Authors>
-        <RepositoryType>private</RepositoryType>
         <PackageTags>Lopah, Library, Utilities</PackageTags>
         <IsPackable>true</IsPackable>
         <PackageId>Lopah.AspNetCore.Utilities</PackageId>
-        <RepositoryUrl>https://git.lopah.eu/lopah/Library</RepositoryUrl>
-        <PackageReleaseNotes>Created Utilities extensions for easier work</PackageReleaseNotes>
     </PropertyGroup>
 
     <ItemGroup>

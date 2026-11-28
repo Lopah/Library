@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   OpenAPI 3.1. See the README migration notes for consumer changes.
 - Use the ASP.NET Core shared framework and System.Text.Json instead of legacy
   ASP.NET Core packages and the Newtonsoft-based MVC formatter.
+- Embed the README in all four NuGet packages, correct their Git repository
+  metadata, and link to the public GitHub mirror and changelog through standard
+  NuGet package metadata.
 
 ### Fixed
 

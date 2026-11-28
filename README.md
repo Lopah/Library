@@ -2,6 +2,16 @@
 
 Shared API, OpenAPI, validation, and utility libraries targeting .NET 11.
 
+| Package | Purpose |
+| --- | --- |
+| `Lopah.AspNetCore.Api` | ASP.NET Core middleware and registration extensions |
+| `Lopah.AspNetCore.OpenApi` | Swagger configuration, attributes, and filters |
+| `Lopah.AspNetCore.Utilities` | Extensions, JSON converters, and naming policies |
+| `Lopah.AspNetCore.Validation` | Reusable validation attributes |
+
+See the [changelog](https://github.com/Lopah/Library/blob/main/CHANGELOG.md)
+for release history and the migration notes below before upgrading.
+
 ## Development
 
 The SDK is pinned to **11.0.100** in `global.json`, with SDK roll-forward disabled.
@@ -51,11 +61,32 @@ nuget.org and create a Forgejo release with the packages attached. Configure the
 repository secret `NUGET_API_KEY` for nuget.org publishing. Forgejo releases use
 the workflow's automatic repository token.
 
+Scope `NUGET_API_KEY` to the four package IDs and the required push operations,
+set an expiry, and rotate it before expiry. Do not expose it to untrusted pull
+requests. NuGet trusted publishing has no documented direct Forgejo integration,
+so this workflow retains API-key authentication. Nuget.org repository-signs
+uploaded packages; the workflow does not add an author signature or require an
+author-signing certificate.
+
 The workflow requires a Docker-capable Forgejo runner with the `ubuntu-22.04` label,
 matching the shared runners used by the other repositories.
 It uses a Node 24 Debian container so JavaScript actions can execute, and
 installs the SDK pinned in `global.json`. Package versions use GitVersion's
 `MajorMinorPatch`; the informational version records the GitVersion metadata.
+
+### Package documentation
+
+All four packages embed this README and link to the public GitHub mirror for
+their source repository and project page. NuGet has no separate changelog-file
+metadata. Its standard
+[`PackageReleaseNotes`](https://learn.microsoft.com/en-us/nuget/reference/msbuild-targets#pack-target)
+property supplies the
+[`releaseNotes`](https://learn.microsoft.com/en-us/nuget/reference/nuspec#releasenotes)
+metadata; these packages use it to link to `CHANGELOG.md` on GitHub.
+
+A normal `dotnet pack` includes this metadata without a generator or custom
+release-note target. Forgejo releases continue to use `CHANGELOG.md` directly.
+Documentation updates require a new package version to appear on NuGet.
 
 ## Versioned Swagger configuration
 

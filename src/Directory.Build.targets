@@ -1,0 +1,14 @@
+<Project>
+    <PropertyGroup Condition="'$(IsPackable)' == 'true'">
+        <RepositoryType>git</RepositoryType>
+        <RepositoryUrl>https://github.com/Lopah/Library.git</RepositoryUrl>
+        <PackageProjectUrl>https://github.com/Lopah/Library</PackageProjectUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageReleaseNotes
+            Condition="'$(PackageReleaseNotes)' == ''">https://github.com/Lopah/Library/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    </PropertyGroup>
+
+    <ItemGroup Condition="'$(IsPackable)' == 'true'">
+        <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" />
+    </ItemGroup>
+</Project>

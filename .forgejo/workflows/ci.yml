@@ -72,7 +72,6 @@ jobs:
           dotnet pack Lopah.Library.sln --configuration Release --no-build --no-restore
           --output artifacts/packages
           -p:Version="${{ steps.version.outputs.version }}"
-          -p:PackageReleaseNotes="See CHANGELOG.md in the repository."
 
       - name: Upload build artifacts
         if: always()

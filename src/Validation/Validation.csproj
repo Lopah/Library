@@ -5,12 +5,9 @@
         <Nullable>enable</Nullable>
         <Title>Lopah Library Validation</Title>
         <Authors>Lopah (Daniel Jašek)</Authors>
-        <RepositoryType>private</RepositoryType>
         <PackageTags>Lopah, Library</PackageTags>
         <IsPackable>true</IsPackable>
         <PackageId>Lopah.AspNetCore.Validation</PackageId>
-        <RepositoryUrl>https://git.lopah.eu/lopah/Library</RepositoryUrl>
-        <PackageReleaseNotes>Created Validation extensions for use</PackageReleaseNotes>
     </PropertyGroup>
 
     <ItemGroup>
