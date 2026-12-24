@@ -75,7 +75,9 @@ jobs:
 
       - name: Upload build artifacts
         if: always()
-        uses: https://code.forgejo.org/forgejo/upload-artifact@5d5d22a31266ced268874388b861e4b58bb5c2f3 # v4.3.1
+        # Forgejo's `v4` tag carries the patch that disables the GitHub-only host
+        # check. The `v4.3.x` tags are the unpatched upstream and fail here.
+        uses: https://code.forgejo.org/forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4
         with:
           name: library-${{ forgejo.run_number }}
           path: artifacts/

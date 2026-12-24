@@ -2,5 +2,18 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>lopah/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Swashbuckle.AspNetCore.Filters lives outside the Swashbuckle monorepo, but its majors require the matching SwaggerGen major, so neither restores on its own",
+      "matchManagers": ["nuget"],
+      "matchPackageNames": ["Swashbuckle.*"],
+      "groupName": "swashbuckle"
+    },
+    {
+      "description": "Forgejo patches only its v4 tag, so pinning to a semver tag installs the unpatched upstream action, which fails on Forgejo",
+      "matchDepNames": ["https://code.forgejo.org/forgejo/upload-artifact"],
+      "enabled": false
+    }
   ]
 }
