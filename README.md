@@ -21,8 +21,12 @@ Local tools are pinned in `.config/dotnet-tools.json`:
 
 | Tool | Version |
 | --- | --- |
-| GitVersion | 6.8.2 |
-| ReportGenerator | 5.5.11 |
+| GitVersion | 7.0.1 |
+| ReportGenerator | 5.6.3 |
+
+Keep GitVersion last in the manifest. With .NET SDK 11.0.101, a cold
+`dotnet tool restore` that restores GitVersion 7 first fails to restore the tool
+listed after it.
 
 ```sh
 dotnet tool restore
@@ -41,12 +45,12 @@ dotnet tool run reportgenerator -- "-reports:artifacts/test-results/**/coverage.
 
 The HTML report is written to `artifacts/coverage/index.html`.
 
-The GitVersion 6 configuration retains the Mainline calculation strategy, the
+The GitVersion 7 configuration retains the Mainline calculation strategy, the
 existing `main` branch mapping, and the repository's commit-message increment
 rules. Inspect the calculated version with:
 
 ```sh
-dotnet tool run dotnet-gitversion -- /nofetch /output json
+dotnet tool run dotnet-gitversion -- --no-fetch --output json
 ```
 
 ## Forgejo Actions
