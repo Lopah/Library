@@ -11,8 +11,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Target .NET 11 across all libraries and tests, using the pinned 11.0.100 SDK.
 - Replace GitHub Actions and Nuke with Forgejo Actions and plain .NET CLI checks
   on the shared `ubuntu-22.04` runners.
-- Migrate API versioning to `Asp.Versioning` and Swagger to Swashbuckle 10 with
-  OpenAPI 3.1. See the README migration notes for consumer changes.
+- Migrate API versioning to `Asp.Versioning` and Swagger to Swashbuckle 11 with
+  OpenAPI 3.1. Custom filters must compile against Microsoft.OpenApi 3. See the README migration notes for consumer changes.
 - Use the ASP.NET Core shared framework and System.Text.Json instead of legacy
   ASP.NET Core packages and the Newtonsoft-based MVC formatter.
 - Embed the README in all four NuGet packages, correct their Git repository

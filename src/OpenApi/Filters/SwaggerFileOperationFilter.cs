@@ -36,9 +36,9 @@ public class SwaggerFileOperationFilter : IOperationFilter
                 continue;
             }
 
-            response.Content ??= new System.Collections.Generic.Dictionary<string, OpenApiMediaType>();
+            response.Content ??= new System.Collections.Generic.Dictionary<string, IOpenApiMediaType>();
             response.Content.Clear();
-            response.Content["application/octet-stream"] = new()
+            response.Content["application/octet-stream"] = new OpenApiMediaType
             {
                 Schema = new OpenApiSchema
                 {

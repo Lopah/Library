@@ -90,7 +90,7 @@ Documentation updates require a new package version to appear on NuGet.
 
 ## Versioned Swagger configuration
 
-Swagger uses Swashbuckle 10, OpenAPI 3.1, and `Asp.Versioning.Mvc.ApiExplorer`.
+Swagger uses Swashbuckle 11, OpenAPI 3.1, and `Asp.Versioning.Mvc.ApiExplorer`.
 API versions are read from URL segments, with one document per API version.
 
 Register controller and documentation services in the consuming application:
@@ -175,3 +175,10 @@ include XML comments in the generated documents.
   schema types use `JsonSchemaType` instead of strings.
 - Date-only converters are documented as `date`, timestamp converters as
   `date-time`, and ETag response headers as strings.
+- Swashbuckle 11 uses Microsoft.OpenApi 3. Recompile custom filters, and
+  upgrade any direct Swashbuckle or Microsoft.OpenApi references to the same
+  major versions. `Content` collections now hold `IOpenApiMediaType`; create
+  and mutate `OpenApiMediaType` instances. `OpenApiSchema.Example` is obsolete
+  in favor of `Examples`. See the
+  [Swashbuckle 11 migration guide](https://github.com/domaindrivendev/Swashbuckle.AspNetCore/blob/master/docs/migrating-to-v11.md).
+  Generated documents remain OpenAPI 3.1.
