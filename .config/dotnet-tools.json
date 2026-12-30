@@ -7,7 +7,7 @@
       "commands": ["reportgenerator"]
     },
     "gitversion.tool": {
-      "version": "7.0.1",
+      "version": "7.0.2",
       "commands": ["dotnet-gitversion"]
     }
   }
