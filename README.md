@@ -56,11 +56,11 @@ dotnet tool run dotnet-gitversion -- --no-fetch --output json
 ## Forgejo Actions
 
 `.forgejo/workflows/ci.yml` uses plain .NET CLI commands to restore, version,
-build, test, collect coverage, and pack all four libraries. It runs for branch
-pushes and pull requests, and uploads packages, test results, and coverage as
-workflow artifacts.
+build, test, collect coverage, and pack all four libraries. It runs for pull
+requests and for pushes to the publishing branches below, and uploads packages,
+test results, and coverage as workflow artifacts.
 
-Pushes to `main`, `master`, `release/*`, and `hotfix/*` also publish packages to
+Pushes to `main`, `master`, `release/**`, and `hotfix/**` also publish packages to
 nuget.org and create a Forgejo release with the packages attached. Configure the
 repository secret `NUGET_API_KEY` for nuget.org publishing. Forgejo releases use
 the workflow's automatic repository token.
@@ -72,10 +72,11 @@ so this workflow retains API-key authentication. Nuget.org repository-signs
 uploaded packages; the workflow does not add an author signature or require an
 author-signing certificate.
 
-The workflow requires a Docker-capable Forgejo runner with the `ubuntu-22.04` label,
-matching the shared runners used by the other repositories.
-It uses a Node 24 Debian container so JavaScript actions can execute, and
-installs the SDK pinned in `global.json`. Package versions use GitVersion's
+Pull requests run on the shared `ubuntu-22.04` runners. Pushes run on `trusted`
+runners, which take one job and exit, so nothing left behind by a pull request
+can reach a published package. Both use the prebuilt image from
+[lopah/ci-images](https://git.lopah.eu/lopah/ci-images), which must contain the
+SDK pinned in `global.json`. Package versions use GitVersion's
 `MajorMinorPatch`; the informational version records the GitVersion metadata.
 
 ### Package documentation

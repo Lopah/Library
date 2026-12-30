@@ -1,25 +1,38 @@
 name: Build, test, and publish
 
+# Pull requests cover every other branch. Running both for the same commit
+# doubles the work and the runner's disk writes.
 on:
   push:
-    branches: ['**']
+    branches: [main, master, 'release/**', 'hotfix/**']
   pull_request:
 
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: '1'
   DOTNET_NOLOGO: '1'
   DO_NOT_TRACK: '1'
-  PUBLISH_RELEASE: ${{ forgejo.event_name == 'push' && (forgejo.ref == 'refs/heads/main' || forgejo.ref == 'refs/heads/master' || startsWith(forgejo.ref, 'refs/heads/release/') || startsWith(forgejo.ref, 'refs/heads/hotfix/')) }}
+  # The runner keeps /root/.cache for later jobs on the same Pod. The default
+  # ~/.nuget is thrown away with each job container.
+  NUGET_PACKAGES: /root/.cache/nuget-packages
+  PUBLISH_RELEASE: ${{ forgejo.event_name == 'push' }}
 
 concurrency:
   group: library-${{ forgejo.ref }}
-  cancel-in-progress: false
+  # A push publishes packages, so it must finish. A pull request run must not
+  # hold up the next one, for example when it waits for a missing runner label.
+  cancel-in-progress: ${{ forgejo.event_name == 'pull_request' }}
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    # Ordinary runners keep packages and images from earlier jobs, pull requests
+    # included, which could end up in a published package. A trusted Pod runs
+    # one job and exits. See docs/development/ci-security.md in
+    # lopah/infra-as-code.
+    runs-on: ${{ forgejo.event_name == 'push' && 'trusted' || 'ubuntu-22.04' }}
+    timeout-minutes: 20
+    # Portal's CI pulls the same image, so a warm runner usually has its layers.
     container:
-      image: node:24-bookworm
+      image: pkg.cluster.local/ci-images-docker/frontend:1.1.3-dotnet@sha256:66e8bdb558aa59e4212c3fa9a3426da081960579d64af067bdf8de9f9da94cc4
     defaults:
       run:
         shell: bash
@@ -28,10 +41,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install pinned .NET SDK
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          global-json-file: global.json
+      # Fails when the image has no SDK that global.json accepts.
+      - name: Verify the image has the pinned .NET SDK
+        run: dotnet --version
 
       - name: Restore tools and packages
         run: |
@@ -93,12 +105,6 @@ jobs:
           dotnet nuget push 'artifacts/packages/*.nupkg' \
             --source https://api.nuget.org/v3/index.json \
             --api-key "$NUGET_API_KEY" --skip-duplicate
-
-      - name: Install release action dependencies
-        if: env.PUBLISH_RELEASE == 'true'
-        run: |
-          apt-get update
-          apt-get install --yes --no-install-recommends jq
 
       - name: Publish Forgejo release
         if: env.PUBLISH_RELEASE == 'true'

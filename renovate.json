@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "local>lopah/renovate-config"
+    "local>lopah/renovate-config",
+    "local>ci/actions:job-image"
   ],
   "packageRules": [
     {
