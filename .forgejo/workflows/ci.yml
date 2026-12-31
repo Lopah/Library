@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 20
     # Portal's CI pulls the same image, so a warm runner usually has its layers.
     container:
-      image: pkg.cluster.local/ci-images-docker/frontend:1.1.3-dotnet@sha256:66e8bdb558aa59e4212c3fa9a3426da081960579d64af067bdf8de9f9da94cc4
+      image: pkg.cluster.local/ci-images-docker/frontend:1.1.4-dotnet@sha256:dbed7fb49ec8554bdec21c10d9eff3c8e3d1019b0a05c5421a7633f4a1f7fda2
     defaults:
       run:
         shell: bash
